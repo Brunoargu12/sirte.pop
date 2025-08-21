@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entre aqui</title>
+  <style>
+    :root{
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+    }
+    body{
+      background:#000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    button{
+      appearance:none;
+      border:0;
+      padding:16px 28px;
+      border-radius:999px;
+      font-size:1.25rem;
+      font-weight:700;
+      background: linear-gradient(135deg,#ffd700,#b8860b);
+      color:#000;
+      cursor:pointer;
+      box-shadow: 0 10px 30px rgba(255,215,0,.25);
+      transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    button:hover{ transform: translateY(-1px); box-shadow: 0 14px 38px rgba(255,215,0,.35); }
+    button:active{ transform: translateY(1px) scale(.98); filter: brightness(.98); }
+    .hint{ position:fixed; bottom:16px; left:50%; transform:translateX(-50%); color:#aaa; font-size:.85rem;}
+  </style>
+</head>
+<body>
+  <audio id="player" src="musica.mp3" preload="auto"></audio>
+  <button id="go">entre aqui</button>
+  <div class="hint">Coloque o arquivo <strong>musica.mp3</strong> na mesma pasta deste site.</div>
+  <script>
+    const btn = document.getElementById('go');
+    const player = document.getElementById('player');
+    btn.addEventListener('click', async () => {
+      try {
+        await player.play(); // inicia a música com o clique
+      } catch (e) {
+        console.warn('Falha ao tocar áudio:', e);
+      }
+      // pequena espera para garantir o início do áudio antes da navegação
+      setTimeout(() => {
+        window.location.href = 'pagina2.html';
+      }, 250);
+    });
+  </script>
+</body>
+</html>
